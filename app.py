@@ -129,9 +129,21 @@ div[data-baseweb="popover"] li, div[data-baseweb="popover"] li * {color:#1E1E1E 
     box-shadow:0 3px 12px rgba(0,0,0,.08);}
 .rtitle {text-align:left; font-size:1.3rem; font-weight:800; color:#1E1E1E; margin-bottom:6px;}
 .rmsg {border-radius:16px; padding:14px 16px; margin-top:8px; font-weight:600; font-size:1rem; line-height:1.4;}
-[data-testid="stSliderThumbValue"] {color:#C0132E !important; font-weight:700;}
+/* sliders: crimson thumb + value, and the filled part of the track turned from the app theme colour (teal) to crimson */
+[data-testid="stSlider"] div:has(> [data-testid="stSliderThumbValue"]) {background-color:#C0132E !important;}
+[data-testid="stSliderThumbValue"], [data-testid="stSliderThumbValue"] p {color:#C0132E !important; font-weight:700;}
 [data-testid="stSliderTickBarMin"], [data-testid="stSliderTickBarMax"] {color:#555 !important;}
-div[role="slider"] {background:#C0132E !important;}
+[data-testid="stSlider"] div:has(+ div > [data-testid="stSliderThumbValue"]) {filter:hue-rotate(356deg) saturate(2.3) brightness(.92);}
+/* select boxes: white box, grey border, readable dropdown */
+[data-testid="stSelectbox"] div, [data-testid="stSelectbox"] input {
+    background-color:transparent !important; color:#1E1E1E !important; border-color:#E3A5AE !important;}
+[data-testid="stSelectbox"] div:has(input) {background-color:#F8DCE0 !important; border-radius:12px !important;}
+[data-testid="stSelectbox"] div[data-focus-within] {border-color:#C0132E !important;}
+[data-testid="stSelectbox"] svg {color:#C0132E !important; fill:#C0132E;}
+[role="listbox"], [role="listbox"] *, [data-testid="stSelectboxVirtualDropdown"], [data-testid="stSelectboxVirtualDropdown"] * {
+    background-color:#FCEBED !important; color:#1E1E1E !important;}
+[role="option"]:hover, [role="option"][data-focused], [role="option"][data-hovered], [role="option"][aria-selected="true"] {
+    background-color:#F2BEC6 !important;}
 .st-key-actions button {border-radius:16px; font-weight:700; padding:.6rem 1rem;}
 .st-key-actions button[kind="primary"], .st-key-actions button[data-testid="stBaseButton-primary"] {
     background:#C0132E !important; border:none; color:#fff !important;}

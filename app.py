@@ -46,7 +46,11 @@ header[data-testid="stHeader"] {background: transparent;}
 
 /* ---------- header ---------- */
 .hero {display:flex; align-items:center; gap:26px; padding:2px 8px 6px 8px; margin-bottom:12px;}
-.hero svg {flex:none; filter: drop-shadow(0 12px 14px rgba(120,10,30,.35));}
+.hero svg.heart {flex:none; filter: drop-shadow(0 12px 14px rgba(120,10,30,.35));}
+.hero .ecg {flex:1; min-width:0; max-width:860px; height:175px; margin-left:auto;}
+.hero .pulse {transform-box:fill-box; transform-origin:center; animation:beat 1.1s ease-in-out infinite;}
+@keyframes beat {0%,100% {transform:scale(1);} 20% {transform:scale(1.25);} 40% {transform:scale(1);}}
+@media (max-width:1150px) {.hero .ecg {display:none;}}
 .hero h1 {margin:0; padding:0; font-size:2.5rem; font-weight:800; color:#1E1E1E; letter-spacing:.3px;}
 .hero p {margin:4px 0 0 0; font-size:1.1rem; color:#555;}
 .hero .tag {display:inline-block; margin-top:10px; padding:4px 16px;
@@ -117,10 +121,24 @@ div[data-baseweb="input"] input, div[data-baseweb="select"] *, [data-testid="stN
 [data-testid="stNumberInputContainer"] button {background:#EEE !important;}
 div[data-baseweb="popover"] ul, div[data-baseweb="menu"] {background:#fff !important;}
 div[data-baseweb="popover"] li, div[data-baseweb="popover"] li * {color:#1E1E1E !important;}
-[data-testid="stMain"] button[kind="primary"], [data-testid="stMain"] button[data-testid="stBaseButton-primary"] {
+/* Risk Checker: form cards, result card, buttons */
+.st-key-fc1, .st-key-fc2, .st-key-fc3 {
+    background:#EBEBEB; border-radius:30px; padding:20px 28px 14px; box-shadow:0 3px 12px rgba(0,0,0,.08);}
+.fsec {font-size:1.25rem; font-weight:800; color:#1E1E1E; margin:0 0 2px 0;}
+.rcard {background:#EBEBEB; border-radius:30px; padding:22px 26px 26px; text-align:center;
+    box-shadow:0 3px 12px rgba(0,0,0,.08);}
+.rtitle {text-align:left; font-size:1.3rem; font-weight:800; color:#1E1E1E; margin-bottom:6px;}
+.rmsg {border-radius:16px; padding:14px 16px; margin-top:8px; font-weight:600; font-size:1rem; line-height:1.4;}
+[data-testid="stSliderThumbValue"] {color:#C0132E !important; font-weight:700;}
+[data-testid="stSliderTickBarMin"], [data-testid="stSliderTickBarMax"] {color:#555 !important;}
+div[role="slider"] {background:#C0132E !important;}
+.st-key-actions button {border-radius:16px; font-weight:700; padding:.6rem 1rem;}
+.st-key-actions button[kind="primary"], .st-key-actions button[data-testid="stBaseButton-primary"] {
     background:#C0132E !important; border:none; color:#fff !important;}
-[data-testid="stMain"] button[kind="primary"] *, [data-testid="stMain"] button[data-testid="stBaseButton-primary"] * {
-    color:#fff !important;}
+.st-key-actions button[kind="primary"] *, .st-key-actions button[data-testid="stBaseButton-primary"] * {color:#fff !important;}
+.st-key-actions button[kind="secondary"], .st-key-actions button[data-testid="stBaseButton-secondary"] {
+    background:#fff !important; border:1px solid #CFCFCF; color:#1E1E1E !important;}
+.st-key-actions button[kind="secondary"] *, .st-key-actions button[data-testid="stBaseButton-secondary"] * {color:#1E1E1E !important;}
 
 /* ---------- tables / cards ---------- */
 table.big {width:100%; border-collapse:collapse; font-size:1.25rem; background:#F2F2F2;
@@ -151,7 +169,7 @@ table.big tr.best td {background:#BFE6C8; font-weight:800;}
 
 # Anatomical-style heart illustration (inline SVG, no external files needed)
 HEART_SVG = " ".join("""
-<svg width="150" height="176" viewBox="0 0 220 262" xmlns="http://www.w3.org/2000/svg">
+<svg class="heart" width="150" height="176" viewBox="0 0 220 262" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <radialGradient id="hbody" cx="35%" cy="30%" r="85%">
 <stop offset="0" stop-color="#F0654B"/><stop offset=".45" stop-color="#D2283A"/>
@@ -195,6 +213,40 @@ fill="url(#hbody)" stroke="#6A0818" stroke-width="2"/>
 </g>
 <ellipse cx="72" cy="108" rx="14" ry="34" transform="rotate(-18 72 108)" fill="#fff" fill-opacity=".2"/>
 <ellipse cx="150" cy="86" rx="9" ry="16" transform="rotate(30 150 86)" fill="#fff" fill-opacity=".14"/>
+</svg>
+""".split())
+
+
+ECG_SVG = " ".join("""
+<svg class="ecg" viewBox="0 0 900 200" preserveAspectRatio="xMaxYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="ecgG" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0" stop-color="#E03A4B" stop-opacity=".12"/><stop offset=".15" stop-color="#E03A4B" stop-opacity=".5"/>
+<stop offset=".35" stop-color="#D9283C" stop-opacity="1"/><stop offset=".65" stop-color="#D9283C" stop-opacity="1"/>
+<stop offset=".85" stop-color="#E03A4B" stop-opacity=".5"/><stop offset="1" stop-color="#E03A4B" stop-opacity=".12"/>
+</linearGradient>
+<filter id="ecgBlur" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="blobBlur"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<path d="M0,118 C100,62 190,172 310,116 S520,62 640,120 S800,170 900,108" fill="none" stroke="#8ED6E6" stroke-width="2" opacity=".55"/>
+<circle cx="330" cy="112" r="15" fill="#FF5A6B" opacity=".45" filter="url(#blobBlur)"/>
+<circle cx="640" cy="112" r="15" fill="#FF5A6B" opacity=".45" filter="url(#blobBlur)"/>
+<path d="M20,110 h14 q10,-14 20,0 h12 l6,10 l10,-85 l12,100 l8,-25 h14 q16,-24 32,0 h18 h14 q10,-14 20,0 h12 l6,10 l10,-85 l12,100 l8,-25 h14 q16,-24 32,0 h18 h14 q10,-14 20,0 h12 l6,10 l10,-85 l12,100 l8,-25 h14 q16,-24 32,0 h18 h14 q10,-14 20,0 h12 l6,10 l10,-85 l12,100 l8,-25 h14 q16,-24 32,0 h18 h14 q10,-14 20,0 h12 l6,10 l10,-85 l12,100 l8,-25 h14 q16,-24 32,0 h18 h14 q10,-14 20,0 h12 l6,10 l10,-85 l12,100 l8,-25 h14 q16,-24 32,0 h18" fill="none" stroke="url(#ecgG)" stroke-width="8" opacity=".5" filter="url(#ecgBlur)"/>
+<path d="M20,110 h14 q10,-14 20,0 h12 l6,10 l10,-85 l12,100 l8,-25 h14 q16,-24 32,0 h18 h14 q10,-14 20,0 h12 l6,10 l10,-85 l12,100 l8,-25 h14 q16,-24 32,0 h18 h14 q10,-14 20,0 h12 l6,10 l10,-85 l12,100 l8,-25 h14 q16,-24 32,0 h18 h14 q10,-14 20,0 h12 l6,10 l10,-85 l12,100 l8,-25 h14 q16,-24 32,0 h18 h14 q10,-14 20,0 h12 l6,10 l10,-85 l12,100 l8,-25 h14 q16,-24 32,0 h18 h14 q10,-14 20,0 h12 l6,10 l10,-85 l12,100 l8,-25 h14 q16,-24 32,0 h18" fill="none" stroke="url(#ecgG)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="none" stroke="#E57373" stroke-opacity=".55" stroke-width="1.4">
+<path d="M150,150 v-8 h10 M150,186 v8 h10 M236,150 v-8 h-10 M236,186 v8 h-10"/>
+<path d="M160,170 l10,-8 l8,12 l10,-14 l12,10 l10,-6"/>
+<line x1="350" y1="52" x2="395" y2="52" stroke-dasharray="2 4"/><path d="M455,52 h12 M461,46 v12"/>
+<path d="M790,92 v-48 M790,92 h66 M796,80 l16,-12 l12,8 l22,-24"/>
+</g>
+<g fill="#E9A0A8" opacity=".6"><rect x="600" y="166" width="4" height="18"/><rect x="610" y="158" width="4" height="26"/>
+<rect x="620" y="170" width="4" height="14"/><rect x="630" y="154" width="4" height="30"/><rect x="640" y="164" width="4" height="20"/>
+<rect x="650" y="172" width="4" height="12"/><rect x="660" y="160" width="4" height="24"/></g>
+<text x="340" y="188" font-size="13" fill="#D88B8B" font-family="sans-serif">BPM: 72</text>
+<g class="pulse"><circle cx="700" cy="48" r="17" fill="#fff" fill-opacity=".65" stroke="#E57373" stroke-width="1.6"/>
+<path d="M700,58 C690,50 686,45 689,41 C692,37 698,38 700,43 C702,38 708,37 711,41 C714,45 710,50 700,58 Z" fill="#E03A4B"/></g>
+<g fill="#E57373" opacity=".5"><circle cx="520" cy="60" r="1.6"/><circle cx="560" cy="150" r="1.6"/><circle cx="770" cy="150" r="1.6"/>
+<circle cx="420" cy="140" r="1.6"/><circle cx="880" cy="60" r="1.6"/></g>
 </svg>
 """.split())
 
@@ -632,74 +684,112 @@ def page_models(df):
 
 
 # ------------------------------------------------------- page: risk checker
+# Default form = a REAL patient from the dataset who has heart disease
+# (68-year-old man, asymptomatic chest pain, flat ST slope, Oldpeak 3.4, HeartDisease = 1).
+RK = dict(age=68, sex="M", cpt="ASY", rbp=144, chol=193, fbs=1,
+          ecg="Normal", maxhr=141, ang="N", oldpeak=3.4, slope="Flat")
+
+
+def reset_form():
+    for k, v in RK.items():
+        st.session_state["rk_" + k] = v
+    st.session_state.risk = None
+
+
+def run_predict(lg, pre, cols):
+    g = lambda k: st.session_state["rk_" + k]
+    row = pd.DataFrame([{
+        "Age": g("age"), "Sex": g("sex"), "ChestPainType": g("cpt"), "RestingBP": g("rbp"),
+        "Cholesterol": g("chol"), "FastingBS": g("fbs"), "RestingECG": g("ecg"),
+        "MaxHR": g("maxhr"), "ExerciseAngina": g("ang"), "Oldpeak": g("oldpeak"),
+        "ST_Slope": g("slope"),
+    }])[cols]
+    st.session_state.risk = float(lg.predict_proba(pre.transform(row))[0, 1]) * 100
+
+
+def risk_card(prob):
+    """Right-hand card: ring with the probability + a status message."""
+    circ = 2 * 3.14159 * 80
+    if prob is None:
+        color, centre, arc = "#C0132E", "--", 0
+        pill = ("background:#E2E2E2;color:#555;", "Fill in the details, then press <b>Check heart risk</b>")
+    else:
+        arc, centre = circ * prob / 100, f"{prob:.1f}%"
+        if prob < 30:
+            color, pill = "#2E7D32", ("background:#D6EBD8;color:#1B5E20;",
+                "<b>Low risk</b><br>The inputs are not consistent with heart disease.")
+        elif prob < 60:
+            color, pill = "#EF8F00", ("background:#FFE6BF;color:#8A5200;",
+                "<b>Moderate risk</b><br>Some indicators point toward heart disease. A check-up is recommended.")
+        else:
+            color, pill = "#C62828", ("background:#F8D4D4;color:#8E1B1B;",
+                "<b>High risk</b><br>The inputs are strongly consistent with heart disease. Please consult a cardiologist.")
+    ring = (f'<circle cx="100" cy="100" r="80" fill="none" stroke="#D5D5D5" stroke-width="18"/>'
+            + (f'<circle cx="100" cy="100" r="80" fill="none" stroke="{color}" stroke-width="18" '
+               f'stroke-linecap="round" stroke-dasharray="{arc:.1f} {circ:.1f}" transform="rotate(-90 100 100)"/>'
+               if arc else ""))
+    return (f'<div class="rcard"><div class="rtitle">Prediction Result</div>'
+            f'<svg viewBox="0 0 200 200" width="240" height="240">{ring}'
+            f'<text x="100" y="106" text-anchor="middle" font-size="38" font-weight="800" fill="#1E1E1E">{centre}</text>'
+            f'<text x="100" y="128" text-anchor="middle" font-size="11" fill="#666">Heart disease probability</text></svg>'
+            f'<div class="rmsg" style="{pill[0]}">{pill[1]}</div></div>')
+
+
 def page_checker(df):
     st.markdown('<div class="sec-title">Heart Risk Checker</div>', unsafe_allow_html=True)
-    st.write("Enter the patient's information below. The Logistic Regression model "
-             "estimates the probability of heart disease.")
+    st.write("The form is pre-filled with a real patient from the dataset who has heart disease. "
+             "Change any value, then press **Check heart risk**. The Logistic Regression model "
+             "estimates the probability.")
     lg, pre, cols = train_lr(df)
+    for k, v in RK.items():
+        st.session_state.setdefault("rk_" + k, v)
+    st.session_state.setdefault("risk", None)
 
     cp_labels = {"ASY": "ASY – Asymptomatic", "ATA": "ATA – Atypical angina",
                  "NAP": "NAP – Non-anginal pain", "TA": "TA – Typical angina"}
     ecg_labels = {"Normal": "Normal", "ST": "ST – ST-T wave abnormality",
                   "LVH": "LVH – Left ventricular hypertrophy"}
     slope_labels = {"Up": "Up – Upsloping", "Flat": "Flat", "Down": "Down – Downsloping"}
+    opts = lambda col, d: sorted(set(df[col].unique()) | {d})
 
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        age = st.number_input("Age (years)", 1, 110, int(df["Age"].median()))
-        sex = st.selectbox("Sex", ["M", "F"], format_func=lambda v: {"M": "Male", "F": "Female"}[v])
-        cpt = st.selectbox("Chest pain type", sorted(df["ChestPainType"].unique()),
-                           format_func=lambda v: cp_labels.get(v, v))
-        rbp = st.number_input("Resting blood pressure (mm Hg)", 60, 250, int(df["RestingBP"].median()))
-    with c2:
-        chol = st.number_input("Cholesterol (mg/dl)", 80, 700, int(df["Cholesterol"].median()))
-        fbs = st.selectbox("Fasting blood sugar", [0, 1],
-                           format_func=lambda v: "Normal (≤ 120 mg/dl)" if v == 0 else "High (> 120 mg/dl)")
-        ecg = st.selectbox("Resting ECG", sorted(df["RestingECG"].unique()),
-                           format_func=lambda v: ecg_labels.get(v, v))
-        maxhr = st.number_input("Max heart rate (bpm)", 50, 230, int(df["MaxHR"].median()))
-    with c3:
-        ang = st.selectbox("Exercise-induced angina", ["N", "Y"],
-                           format_func=lambda v: "Yes" if v == "Y" else "No")
-        oldpeak = st.number_input("Oldpeak (ST depression)", 0.0, 8.0,
-                                  float(round(df["Oldpeak"].median(), 1)), step=0.1)
-        slope = st.selectbox("ST slope", sorted(df["ST_Slope"].unique()),
-                             format_func=lambda v: slope_labels.get(v, v))
-
-    if st.button("Check heart risk", type="primary"):
-        row = pd.DataFrame([{
-            "Age": age, "Sex": sex, "ChestPainType": cpt, "RestingBP": rbp,
-            "Cholesterol": chol, "FastingBS": fbs, "RestingECG": ecg, "MaxHR": maxhr,
-            "ExerciseAngina": ang, "Oldpeak": oldpeak, "ST_Slope": slope,
-        }])[cols]
-        prob = float(lg.predict_proba(pre.transform(row))[0, 1]) * 100
-
-        if prob < 30:
-            title, color, msg = "Low risk", "#2E7D32", "The inputs are not consistent with heart disease."
-        elif prob < 60:
-            title, color, msg = "Moderate risk", "#EF8F00", "Some indicators point toward heart disease. A check-up is recommended."
-        else:
-            title, color, msg = "High risk", "#C62828", "The inputs are strongly consistent with heart disease. Please consult a cardiologist."
-
-        a, b = st.columns([1, 1.2])
-        with a:
-            st.markdown(
-                f'<div class="result-card" style="background:{color}">'
-                f"<h2>{title}</h2><p>Estimated probability of heart disease: "
-                f"<b>{prob:.1f}%</b></p><p style='margin-top:8px'>{msg}</p></div>",
-                unsafe_allow_html=True)
-        with b:
-            g = go.Figure(go.Indicator(
-                mode="gauge+number", value=prob, number={"suffix": "%", "valueformat": ".1f"},
-                title={"text": "Heart disease probability"},
-                gauge={"axis": {"range": [0, 100]}, "bar": {"color": color},
-                       "steps": [{"range": [0, 30], "color": "#C8E6C9"},
-                                 {"range": [30, 60], "color": "#FFE0B2"},
-                                 {"range": [60, 100], "color": "#FFCDD2"}]}))
-            g.update_layout(height=260, margin=dict(l=20, r=20, t=60, b=10))
-            st.plotly_chart(g, width="stretch", theme=None)
-        st.markdown('<p class="note">⚠️ Educational tool built from a student project. '
-                    'It is not a medical diagnosis.</p>', unsafe_allow_html=True)
+    left, right = st.columns([2.2, 1], gap="large")
+    with left:
+        with st.container(key="fc1"):
+            st.markdown('<div class="fsec">🧑 Patient profile</div>', unsafe_allow_html=True)
+            a, b, c = st.columns(3)
+            a.slider("Age (years)", 20, 90, key="rk_age")
+            b.selectbox("Sex", ["M", "F"], key="rk_sex",
+                        format_func=lambda v: {"M": "Male", "F": "Female"}[v])
+            c.selectbox("Chest pain type", opts("ChestPainType", RK["cpt"]), key="rk_cpt",
+                        format_func=lambda v: cp_labels.get(v, v))
+        with st.container(key="fc2"):
+            st.markdown('<div class="fsec">🩸 Vitals &amp; blood tests</div>', unsafe_allow_html=True)
+            a, b, c = st.columns(3)
+            a.slider("Resting blood pressure (mm Hg)", 80, 220, key="rk_rbp")
+            b.slider("Cholesterol (mg/dl)", 80, 620, key="rk_chol")
+            c.selectbox("Fasting blood sugar", [0, 1], key="rk_fbs",
+                        format_func=lambda v: "Normal (≤ 120 mg/dl)" if v == 0 else "High (> 120 mg/dl)")
+        with st.container(key="fc3"):
+            st.markdown('<div class="fsec">📈 Heart activity &amp; ECG</div>', unsafe_allow_html=True)
+            a, b, c = st.columns(3)
+            a.selectbox("Resting ECG", opts("RestingECG", RK["ecg"]), key="rk_ecg",
+                        format_func=lambda v: ecg_labels.get(v, v))
+            b.slider("Max heart rate (bpm)", 60, 210, key="rk_maxhr")
+            c.selectbox("Exercise-induced angina", ["N", "Y"], key="rk_ang",
+                        format_func=lambda v: "Yes" if v == "Y" else "No")
+            a, b, c = st.columns(3)
+            a.slider("Oldpeak (ST depression)", -3.0, 7.0, step=0.1, key="rk_oldpeak")
+            b.selectbox("ST slope", opts("ST_Slope", RK["slope"]), key="rk_slope",
+                        format_func=lambda v: slope_labels.get(v, v))
+        with st.container(key="actions"):
+            b1, b2, _ = st.columns([1.1, 1, 1.6])
+            b1.button("🫀 Check heart risk", key="btn_check", type="primary", width="stretch",
+                      on_click=run_predict, args=(lg, pre, cols))
+            b2.button("Reset form", key="btn_reset", width="stretch", on_click=reset_form)
+    with right:
+        st.markdown(risk_card(st.session_state.risk), unsafe_allow_html=True)
+        st.markdown('<p class="note" style="margin-top:12px">⚠️ Educational tool built from a student '
+                    'project. It is not a medical diagnosis.</p>', unsafe_allow_html=True)
 
 
 # --------------------------------------------------------------------- main
@@ -725,6 +815,7 @@ st.markdown(
     <p>Heart Disease Prediction &amp; Analysis</p>
     <span class="tag">ENG: Omar Elkhawaga</span>
   </div>
+  {ECG_SVG}
 </div>""",
     unsafe_allow_html=True,
 )
